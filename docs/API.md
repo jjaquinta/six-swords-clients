@@ -115,6 +115,10 @@ as the rest. Fields are left out when they don't apply (no `question` when nothi
   "more": false,
   "commands": ["about", "east", "help", "look", "north", "south", "west", "who"],
   "exits": [],
+  "ways": [
+    {"direction": "north", "to": "Tool Shop", "kind": "path"},
+    {"direction": "south", "to": null, "kind": "exit"}
+  ],
   "suggestions": ["north", "south", "east", "west"],
   "location": {
     "coords": {"x": 1015, "y": 946, "z": 2},
@@ -146,6 +150,7 @@ as the rest. Fields are left out when they don't apply (no `question` when nothi
 | `more` | `true` if the reply offers more detail: send `more` to get it. |
 | `commands` | The commands that make sense right now, as IDs from [`/play/commands`](#get-playcommands). |
 | `exits` | The directions the party can move in. Empty in a fight. |
+| `ways` | Every way out of here, doors included: `direction` (`north`, `south`, `east`, `west`, or `in` for a place you can enter), `to` (its name, as the reply says it, or `null`) and `kind`: `path` (another room, street or square), `door` (a shop, home or hall), `exit` (the way out of a place) or `blocked` (a way the game describes but won't let you through, such as a locked door). A `path` with `"conditional": true` may or may not let the party through (it depends on, say, their gold). Empty in a fight. `exits` is unchanged: it lists only the directions the room itself leads. |
 | `suggestions` | A few commands the game would suggest now. |
 | `location.coords` | Where the party is on the map. `z` is the world (dimension). |
 | `location.terrain` | The terrain, as the game names it. |
