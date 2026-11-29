@@ -144,6 +144,7 @@ as the rest. Fields are left out when they don't apply (no `question` when nothi
              "equipped": [{"name": "Dagger", "count": 1}],
              "spells": [{"name": "Sleep", "count": 1}], "canMemorize": ["Magic Missile", "Sleep", "..."]}],
   "pack": [{"name": "Arrow", "count": 20}, {"name": "Healing Potion", "count": 2}],
+  "events": [{"type": "gold", "amount": 25}, {"type": "levelup", "who": "Paul", "level": 2}, {"type": "fightWon"}],
   "gold": 0,
   "opponents": [{"name": "Bat", "hp": 3, "maxHp": 4, "dead": false}]
 }
@@ -164,6 +165,7 @@ as the rest. Fields are left out when they don't apply (no `question` when nothi
 | `menu` | Things on offer here (a shop's goods, people to hire). Each item's `say` is the command for it. |
 | `party` | The companions: hit points now and at full, level, whether dead, and which one is active. For up to six of them (the active one always among them), their own lists: `equipped`, what they hold, wear and wield, with counts; and for spell casters `spells`, what they have memorized, with counts, and `canMemorize`, the spells they could memorize now. Names are as the game says them, so they work as the values for `equip`, `unequip`, `cast` and `memorize`. |
 | `pack` | The party's shared items, with counts: what `sell` and `equip` can take from. |
+| `events` | What happened this turn, worked out by the game by comparing the party with how it was after your last turn. Each is `{type, ...}`: `gold` (`amount`, negative when spent); `item` (`name`, `count`, negative when lost or used); `levelup` (`who`, `level`); `hurt` and `healed` (`who`, `amount`); `knockedOut`, `recovered` (back on their feet), `died`, `raised` (back from the dead), `hired` and `left` (`who`); `enter` and `leave` (`place`); `fightStart`, `fightWon` and `fightEnded` (fled, or ended some other way). Empty when nothing changed, and on a player's first turn after the game restarts. Ignore types you don't know: more may be added. |
 | `gold` | The party's gold. |
 | `opponents` | Present when the party has met monsters, in a fight or before one: name and hit points of each. |
 
