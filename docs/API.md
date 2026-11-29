@@ -138,7 +138,12 @@ as the rest. Fields are left out when they don't apply (no `question` when nothi
     "title": "Buy:",
     "items": [{"title": "Shovel", "description": "Shovel for 200", "say": "buy Shovel"}]
   },
-  "party": [{"name": "Paul", "hp": 2, "maxHp": 2, "level": 1, "dead": false, "active": true}],
+  "party": [{"name": "Paul", "hp": 2, "maxHp": 2, "level": 1, "dead": false, "active": true,
+             "equipped": [{"name": "Long Sword", "count": 1}, {"name": "Scale Mail", "count": 1}]},
+            {"name": "Ana", "hp": 4, "maxHp": 4, "level": 1, "dead": false,
+             "equipped": [{"name": "Dagger", "count": 1}],
+             "spells": [{"name": "Sleep", "count": 1}], "canMemorize": ["Magic Missile", "Sleep", "..."]}],
+  "pack": [{"name": "Arrow", "count": 20}, {"name": "Healing Potion", "count": 2}],
   "gold": 0,
   "opponents": [{"name": "Bat", "hp": 3, "maxHp": 4, "dead": false}]
 }
@@ -157,7 +162,8 @@ as the rest. Fields are left out when they don't apply (no `question` when nothi
 | `location.place`, `location.room` | When inside a place (a town, a shop, the help office), its name and the room's. |
 | `question` | A question waiting for an answer. `kind` is `yesno`, `direction` or `choice`. `answers` lists what to send (`say`) and what it does (`does`). For a `choice`, the game steps through `choices` one at a time: `current` is the one selected now, `east`/`west` move, `north` takes it, `south` cancels. |
 | `menu` | Things on offer here (a shop's goods, people to hire). Each item's `say` is the command for it. |
-| `party` | The companions: hit points now and at full, level, whether dead, and which one is active. |
+| `party` | The companions: hit points now and at full, level, whether dead, and which one is active. For up to six of them (the active one always among them), their own lists: `equipped`, what they hold, wear and wield, with counts; and for spell casters `spells`, what they have memorized, with counts, and `canMemorize`, the spells they could memorize now. Names are as the game says them, so they work as the values for `equip`, `unequip`, `cast` and `memorize`. |
+| `pack` | The party's shared items, with counts: what `sell` and `equip` can take from. |
 | `gold` | The party's gold. |
 | `opponents` | Present when the party has met monsters, in a fight or before one: name and hit points of each. |
 
