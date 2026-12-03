@@ -25,12 +25,14 @@ Request body: `application/x-www-form-urlencoded`, UTF-8.
 | `player` | no | The player ID from an earlier reply. Apps can send the header instead (below). |
 | `format` | no | `ssml` to get the reply as speech markup as well as text. |
 | `include` | no | `state` to get structured data about the player's situation as well ([preview](#state-preview)). |
+| `client` | no | Your app's name, such as `blindmud`. Letters, digits, `.`, `-` and `_`, up to 24. It isn't shown to players: it lets us see how much play comes through each app, and tell your app's turns apart when we look into a problem. The header below does the same. |
 
 Request headers (all optional):
 
 | Header | Meaning |
 |---|---|
 | `X-SixSwords-Player` | The player ID from an earlier reply. Takes priority over the `player` field and the cookie. |
+| `X-SixSwords-Client` | Your app's name, as the `client` field. Takes priority over the field. |
 | `Accept` | Naming `application/ssml+xml` has the same effect as `format=ssml`. |
 
 Response: `application/json`, UTF-8.
