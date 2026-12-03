@@ -146,7 +146,11 @@ as the rest. Fields are left out when they don't apply (no `question` when nothi
   "pack": [{"name": "Arrow", "count": 20}, {"name": "Healing Potion", "count": 2}],
   "events": [{"type": "gold", "amount": 25}, {"type": "levelup", "who": "Paul", "level": 2}, {"type": "fightWon"}],
   "gold": 0,
-  "opponents": [{"name": "Bat", "hp": 3, "maxHp": 4, "dead": false}]
+  "opponents": [{"name": "Bat", "hp": 3, "maxHp": 4, "dead": false}],
+  "card": {"title": "Light Forest",
+           "image": {"small": "https://tsatsatzu.com/sixswords/map/v1?size=S&scale=96&ords=%281011%2C946%2C2%29%2F",
+                     "large": "https://tsatsatzu.com/sixswords/map/v1?size=L&scale=128&ords=%281011%2C946%2C2%29%2F",
+                     "hero": "https://tsatsatzu.com/sixswords/map/v1?size=H&scale=48&ords=%281011%2C946%2C2%29%2F"}}
 }
 ```
 
@@ -168,6 +172,7 @@ as the rest. Fields are left out when they don't apply (no `question` when nothi
 | `events` | What happened this turn, worked out by the game by comparing the party with how it was after your last turn. Each is `{type, ...}`: `gold` (`amount`, negative when spent); `item` (`name`, `count`, negative when lost or used); `levelup` (`who`, `level`); `hurt` and `healed` (`who`, `amount`); `knockedOut`, `recovered` (back on their feet), `died`, `raised` (back from the dead), `hired` and `left` (`who`); `enter` and `leave` (`place`); `fightStart`, `fightWon` and `fightEnded` (fled, or ended some other way). Empty when nothing changed, and on a player's first turn after the game restarts. Ignore types you don't know: more may be added. |
 | `gold` | The party's gold. |
 | `opponents` | Present when the party has met monsters, in a fight or before one: name and hit points of each. |
+| `card` | The picture the game shows on an Alexa card, when this turn set one: a map around the party after a look or a move, or the monster in a fight. `title` is the card's title; `image` has PNG URLs by size: `small` (720x480), `large` (1200x800) and `hero` (288x192). The URLs work from anywhere; fetch or link them as they are. |
 
 ## GET /play/commands
 
